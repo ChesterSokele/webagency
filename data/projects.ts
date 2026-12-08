@@ -9,7 +9,7 @@ export type Project = {
   summary: string;
   /** Only things visible on the live site at the time of inspection. */
   highlights: string[];
-  /** false = site could not be inspected; description must be confirmed by David. */
+  /** false = site could not be inspected; description must be confirmed by the owner. */
   verified: boolean;
   note?: string;
 };
@@ -54,12 +54,12 @@ export const projects: Project[] = [
   },
   {
     slug: "elite-namibian-horse-safaris", name: "Elite Namibian Horse Safaris", industry: "Tourism · horse safaris", url: "https://elitenamibianhorsesafaris.com/", size: "md", verified: false,
-    summary: "Portfolio entry supplied by David. The site did not respond when inspected, so no description is published yet.",
+    summary: "Portfolio entry supplied by the owner. The site did not respond when inspected, so no description is published yet.",
     highlights: [], note: "NEEDS CONFIRMATION: site unreachable on 9 Dec 2026.",
   },
   {
     slug: "ronpan-tours", name: "Ronpan Tours", industry: "Tourism", url: "https://ronpantours.com/", size: "md", verified: false,
-    summary: "Portfolio entry supplied by David. The site is currently behind a login prompt, so no description is published yet.",
+    summary: "Portfolio entry supplied by the owner. The site is currently behind a login prompt, so no description is published yet.",
     highlights: [], note: "NEEDS CONFIRMATION: site returned a login prompt (HTTP 401) on 9 Dec 2026.",
   },
 ];

@@ -2,7 +2,7 @@ export type Level = "used" | "learning";
 export type Tech = { name: string; level: Level };
 export type TechGroup = { id: string; label: string; blurb: string; items: Tech[] };
 
-// DRAFT classification: David to confirm each item before launch.
+// DRAFT classification: owner to confirm each item before launch.
 export const techGroups: TechGroup[] = [
   { id: "frontend", label: "Frontend", blurb: "What visitors see and use.", items: [{ name: "HTML", level: "used" }, { name: "CSS", level: "used" }, { name: "JavaScript", level: "used" }, { name: "React", level: "used" }, { name: "Next.js", level: "used" }, { name: "Tailwind CSS", level: "used" }, { name: "TypeScript", level: "learning" }] },
   { id: "backend", label: "Backend", blurb: "Business logic and server-side behaviour.", items: [{ name: "Node.js", level: "used" }, { name: "Java", level: "learning" }, { name: "Spring Boot", level: "learning" }, { name: "Python", level: "learning" }] },

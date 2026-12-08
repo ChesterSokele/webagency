@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { site } from "@/data/site";
 
-export function CtaBand({ title = "Have a project in mind?", text = "Tell me about your business. I will prepare a demonstration so you can see the direction before you commit." }: { title?: string; text?: string }) {
+export function CtaBand({ title = "Have a project?", text = "Tell us about it. We'll show you a demo first." }: { title?: string; text?: string }) {
   return (
     <section className="section alt">
       <div className="container split">

@@ -15,11 +15,11 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono-jb", di
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "David Nepando | Web Development & Business Systems in Windhoek, Namibia", template: "%s | David Nepando" },
+  title: { default: "LocalWebAgency | Web Design & Development in Windhoek, Namibia", template: "%s | LocalWebAgency" },
   description: site.description,
   alternates: { canonical: "./" },
-  openGraph: { type: "website", siteName: site.name, locale: "en_NA", title: "David Nepando | Engineering the digital future of business", description: site.description },
-  twitter: { card: "summary_large_image", title: "David Nepando", description: site.description },
+  openGraph: { type: "website", siteName: site.name, locale: "en_NA", title: "LocalWebAgency | Websites for Namibian businesses", description: site.description },
+  twitter: { card: "summary_large_image", title: "LocalWebAgency", description: site.description },
 };
 export const viewport: Viewport = { themeColor: "#050706", colorScheme: "dark" };
 

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function Services() {
   return (
     <>
-      <PageHero label="Services" title="Digital services for businesses in Namibia and Southern Africa." lead="Seven services, each delivered from Windhoek and scoped to what your business actually needs." crumbs={[{ name: "Services", path: "/services" }]} />
+      <PageHero label="Services" title="Services for Namibian businesses." lead="Seven services, scoped to what you need." crumbs={[{ name: "Services", path: "/services" }]} />
       <section className="section"><div className="container">
         {services.map((s, i) => (
           <article key={s.slug} className="split" style={{ padding: "48px 0", borderTop: "1px solid var(--line)" }} data-reveal>

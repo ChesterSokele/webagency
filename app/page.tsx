@@ -12,8 +12,8 @@ import { ScrollLine } from "@/components/animations/ScrollLine";
 import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
-  title: { absolute: "Web Developer in Windhoek, Namibia | Website Design & Development | David Nepando" },
-  description: "David Nepando builds business websites, e-commerce and web applications for companies in Windhoek, Namibia and Southern Africa. See a demonstration before you commit.",
+  title: { absolute: "Web Design & Development in Windhoek, Namibia | LocalWebAgency" },
+  description: "Business websites, e-commerce and web apps for companies in Namibia and Southern Africa. See a demo before you commit.",
   alternates: { canonical: "/" },
 };
 
@@ -23,9 +23,9 @@ export default function Home() {
       <section className="hero" id="top">
         <HeroVisual />
         <div className="container hero-in">
-          <div className="status"><i className="dot" /> INDEPENDENT TECHNOLOGY BRAND</div>
+          <div className="status"><i className="dot" /> WINDHOEK, NAMIBIA</div>
           <h1>Engineering the Digital Future of <em>Business.</em></h1>
-          <p className="lead">Digital experiences, websites and practical technology solutions built for businesses ready to move forward.</p>
+          <p className="lead">Websites and digital tools for businesses ready to grow.</p>
           <div className="btn-row">
             <Link href="/contact" className="btn primary" data-magnetic>Start a Project <span className="arr">→</span></Link>
             <Link href="/projects" className="btn">Explore My Work</Link>
@@ -36,11 +36,11 @@ export default function Home() {
 
       <section className="section" id="intro">
         <div className="container split">
-          <div data-reveal><div className="label">Introduction</div><p className="statement">I help businesses establish a stronger digital presence. <span>Not just a website, a more capable business.</span></p></div>
+          <div data-reveal><div className="label">Introduction</div><p className="statement">Websites that bring in customers. <span>Built simply, built to last.</span></p></div>
           <div data-reveal data-delay="0.1">
-            <p className="lead">I design and build digital experiences, websites and practical technology solutions that help ambitious businesses operate more effectively.</p>
-            <p>Based in Windhoek, I work with businesses across Namibia and Southern Africa. You see a demonstration of the direction before you commit.</p>
-            <Link href="/about" className="btn">About David <span className="arr">→</span></Link>
+            <p className="lead">Clear, fast, professional websites for local businesses.</p>
+            <p>Based in Windhoek. Working across Namibia and Southern Africa.</p>
+            <Link href="/about" className="btn">About us <span className="arr">→</span></Link>
           </div>
         </div>
       </section>
@@ -48,14 +48,14 @@ export default function Home() {
 
       <section className="section" id="services">
         <div className="container">
-          <div className="sec-head" data-reveal><div className="label">Services</div><h2>What I build.</h2></div>
+          <div className="sec-head" data-reveal><div className="label">Services</div><h2>What we build.</h2></div>
           <Capabilities />
         </div>
       </section>
 
       <section className="section alt" id="work">
         <div className="container">
-          <div className="sec-head" data-reveal><div className="label">Selected work</div><h2>Real websites, live today.</h2><p className="lead">Each project links to the live site.</p></div>
+          <div className="sec-head" data-reveal><div className="label">Selected work</div><h2>Live websites.</h2><p className="lead">Each links to the real site.</p></div>
           <ProjectGrid items={projects.slice(0, 4)} />
           <div style={{ marginTop: 56 }}><Link href="/projects" className="btn">All projects <span className="arr">→</span></Link></div>
         </div>
@@ -64,7 +64,7 @@ export default function Home() {
 
       <section className="section" id="technology">
         <div className="container">
-          <div className="sec-head" data-reveal><div className="label">Technology ecosystem</div><h2>Every layer, connected.</h2><p className="lead">Hover or focus an area to see what sits behind it.</p></div>
+          <div className="sec-head" data-reveal><div className="label">Technology ecosystem</div><h2>Every layer, connected.</h2><p className="lead">Select an area to explore.</p></div>
           <div data-reveal><EcosystemDiagram compact /></div>
           <div style={{ marginTop: 32 }}><Link href="/technology" className="btn">Full ecosystem <span className="arr">→</span></Link></div>
         </div>
@@ -72,7 +72,7 @@ export default function Home() {
 
       <section className="section alt" id="process">
         <div className="container">
-          <div className="sec-head" data-reveal><div className="label">Process</div><h2>From first concept to launch.</h2><p className="lead">A clear, transparent process. You see the direction before committing, agree on the price, and follow a structured path to launch.</p></div>
+          <div className="sec-head" data-reveal><div className="label">Process</div><h2>From first concept to launch.</h2><p className="lead">See a demo first. Agree the price. Pay in two parts.</p></div>
           <ProcessSteps />
           <div style={{ marginTop: 32 }}><Link href="/process" className="btn">See the full process <span className="arr">→</span></Link></div>
         </div>
@@ -80,16 +80,16 @@ export default function Home() {
 
       <section className="section" id="maintenance">
         <div className="container">
-          <div className="sec-head" data-reveal><div className="label">Maintenance</div><h2>Your website doesn&apos;t stop at launch.</h2><p className="lead">Technology needs attention. Choose a maintenance arrangement that works with your business and keep your digital presence performing over time.</p></div>
+          <div className="sec-head" data-reveal><div className="label">Maintenance</div><h2>Your website doesn&apos;t stop at launch.</h2><p className="lead">Choose the maintenance plan that suits you.</p></div>
           <Maintenance />
         </div>
       </section>
 
       <section className="section alt" id="about">
         <div className="container split">
-          <div data-reveal><div className="label">About</div><h2>David Nepando</h2></div>
+          <div data-reveal><div className="label">About</div><h2>LocalWebAgency</h2></div>
           <div data-reveal data-delay="0.1">
-            <p className="lead">An independent technology professional in Windhoek focused on building digital experiences and practical technology solutions for businesses.</p>
+            <p className="lead">An independent web studio in Windhoek, building practical websites for businesses.</p>
             <Link href="/about" className="btn">Read more <span className="arr">→</span></Link>
           </div>
         </div>

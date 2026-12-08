@@ -1,5 +1,5 @@
 export const site = {
-  name: "David Nepando",
+  name: "LocalWebAgency",
   tagline: "Engineering Beyond Convention.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com",
   email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL ?? "",
@@ -7,7 +7,7 @@ export const site = {
   calendly: process.env.NEXT_PUBLIC_CALENDLY_URL ?? "",
   location: "Windhoek, Namibia",
   description:
-    "David Nepando is an independent web developer in Windhoek, Namibia building business websites, e-commerce, web applications and automation for Namibian and Southern African businesses.",
+    "Web design and development in Windhoek, Namibia. Business websites, e-commerce and web apps for Namibian and Southern African businesses.",
 };
 
 export const nav = [

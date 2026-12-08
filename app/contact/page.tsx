@@ -4,7 +4,7 @@ import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { site } from "@/data/site";
 import { projectTypes, maintenanceOptions } from "@/lib/validation/enquiry";
 
-export const metadata: Metadata = { title: "Contact: Start a Project", description: "Tell David Nepando about your business and what you want to build. Project enquiries from Namibia and Southern Africa.", alternates: { canonical: "/contact" } };
+export const metadata: Metadata = { title: "Contact: Start a Project", description: "Tell us about your business. We prepare a demo before you commit.", alternates: { canonical: "/contact" } };
 
 export default async function Contact({ searchParams }: { searchParams: Promise<{ type?: string; maintenance?: string }> }) {
   const { type, maintenance } = await searchParams;
@@ -12,7 +12,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
   const initialMaintenance = maintenanceOptions.find((c) => c === maintenance);
   return (
     <>
-      <PageHero label="Contact" title="Start a project." lead="Tell me about your business and what you need. I will prepare a demonstration so you can see the direction before you commit." crumbs={[{ name: "Contact", path: "/contact" }]} />
+      <PageHero label="Contact" title="Start a project." lead="Tell us what you need. We'll prepare a demo before you commit." crumbs={[{ name: "Contact", path: "/contact" }]} />
       <section className="section"><div className="container split" style={{ gridTemplateColumns: "1.6fr 1fr" }}>
         <div><EnquiryForm initialType={initialType} initialMaintenance={initialMaintenance} /></div>
         <aside style={{ display: "grid", gap: 24, alignContent: "start" }}>

@@ -25,7 +25,7 @@ export function ConsentAnalytics() {
   const choose = (g: boolean) => { try { localStorage.setItem("consent", g ? "granted" : "denied"); } catch {} setState(g ? "yes" : "no"); if (g) load(); };
   return (
     <div className="consent" role="dialog" aria-label="Analytics consent">
-      <p style={{ margin: 0 }}>I use privacy-conscious analytics (Google Analytics 4, IP anonymised) to understand how the site is used. Allow it?</p>
+      <p style={{ margin: 0 }}>We use privacy-conscious analytics (Google Analytics 4, IP anonymised) to understand how the site is used. Allow it?</p>
       <div className="btn-row"><button className="btn primary" onClick={() => choose(true)}>Allow</button><button className="btn" onClick={() => choose(false)}>Decline</button></div>
     </div>
   );

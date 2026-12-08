@@ -50,7 +50,7 @@ export function EnquiryForm({ initialType, initialMaintenance }: { initialType?:
       <select id={id} name={id} defaultValue={def} required {...inv(id)}><option value="" disabled>Select…</option>{opts.map((o) => <option key={o}>{o}</option>)}</select>{E(id)}</div>
   );
 
-  if (s.status === "ok") return <div className="notice ok" role="status"><h3>Enquiry received.</h3><p style={{ marginTop: 12 }}>Thank you. Your enquiry was accepted. Next, I will review it and prepare a demonstration of the proposed direction.</p></div>;
+  if (s.status === "ok") return <div className="notice ok" role="status"><h3>Enquiry received.</h3><p style={{ marginTop: 12 }}>Thank you. Your enquiry was received. We'll review it and prepare a demo.</p></div>;
 
   return (
     <form className="form" onSubmit={submit} noValidate>

@@ -23,7 +23,7 @@ export function Nav() {
   return (
     <header className={`nav${scrolled ? " scrolled" : ""}${open ? " open" : ""}`}>
       <div className="container nav-in">
-        <Link href="/" className="brand" aria-label="David Nepando home"><i aria-hidden /> DAVID NEPANDO</Link>
+        <Link href="/" className="brand" aria-label="LocalWebAgency home"><i aria-hidden /> LOCALWEBAGENCY</Link>
         <nav aria-label="Primary" className="nav-links">
           {nav.filter((n) => n.href !== "/contact").map((n) => <Link key={n.href} href={n.href} aria-current={cur(n.href)}>{n.label}</Link>)}
           <Link href="/contact" aria-current={cur("/contact")}>Contact</Link>
