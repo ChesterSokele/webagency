@@ -23,7 +23,7 @@ export function EcosystemDiagram({ compact = false }: { compact?: boolean }) {
             onMouseEnter={() => setActive(n.id)} onFocus={() => setActive(n.id)} onClick={() => setActive(n.id)}
             onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setActive(n.id))}>
             <rect x={n.x} y="40" width="160" height="70" />
-            <text x={n.x + 16} y="70">{n.title}</text><text className="sub" x={n.x + 16} y="92">{n.sub.toUpperCase()}</text>
+            <text x={n.x + 16} y="70">{n.title}</text><text className="sub" x={n.x + 16} y="92">{n.sub}</text>
           </g>
         ))}
       </svg>

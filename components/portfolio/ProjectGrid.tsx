@@ -19,8 +19,8 @@ export function ProjectGrid({ items, filterable = false }: { items: Project[]; f
         {shown.map((p) => (
           <article key={p.slug} className="project" data-reveal>
             <Link href={`/projects/${p.slug}`} aria-label={`${p.name} case study`}><BrowserMockup p={p} /></Link>
-            <div className="proj-meta"><h3>{p.name}</h3><span className="tag cy">{p.status.toUpperCase()}</span></div>
-            <span className="mono muted" style={{ fontSize: 12, letterSpacing: ".12em" }}>{p.category.toUpperCase()}</span>
+            <div className="proj-meta"><h3>{p.name}</h3><span className="tag cy">{p.status}</span></div>
+            <span className="muted" style={{ fontSize: 14 }}>{p.category}</span>
             <p style={{ margin: 0 }}>{p.summary}</p>
             <div className="tags">{p.tech.map((t) => <span className="tag" key={t}>{t}</span>)}</div>
             <div className="btn-row">

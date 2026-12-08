@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Projects & Case Studies", descriptio
 export default function Projects() {
   return (
     <>
-      <PageHero label="Work" title="An exhibition of engineered digital products." lead="Only verified work is listed. Projects that are prototypes or concepts are labelled as such." crumbs={[{ name: "Projects", path: "/projects" }]} />
+      <PageHero label="Work" title="Websites and systems I have built." lead="Each project links to the live site where one exists. Prototypes and concepts are labelled as such." crumbs={[{ name: "Projects", path: "/projects" }]} />
       <section className="section"><div className="container"><ProjectGrid items={publishedProjects} filterable /></div></section>
       <CtaBand />
     </>

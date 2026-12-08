@@ -23,7 +23,7 @@ export function ProcessTimeline() {
           <span className="tl-num">STAGE {s.n} / 05</span>
           <h2 style={{ fontSize: "clamp(1.8rem,3.6vw,3rem)" }}>{s.t}</h2>
           <p className="lead" style={{ margin: 0 }}>{s.d}</p>
-          <p className="muted" style={{ margin: 0 }}><span className="mono accent" style={{ fontSize: 12, letterSpacing: ".12em" }}>YOUR ROLE · </span>{s.client}</p>
+          <p className="muted" style={{ margin: 0 }}><span className="accent" style={{ fontWeight: 600 }}>Your role · </span>{s.client}</p>
         </article>
       ))}
     </div>

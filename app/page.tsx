@@ -28,7 +28,7 @@ export default function Home() {
             <Link href="/services" className="btn">Explore our capabilities</Link>
           </div>
         </div>
-        <div className="hero-meta"><span>ENGINEERING BEYOND CONVENTION.</span><span>22.5700° S / 17.0836° E</span></div>
+        <div className="hero-meta"><span>Engineering Beyond Convention.</span><span>Windhoek, Namibia</span></div>
       </section>
 
       <section className="section" id="philosophy">
@@ -51,7 +51,7 @@ export default function Home() {
 
       <section className="section" id="work">
         <div className="container">
-          <div className="sec-head" data-reveal><div className="label">Selected work</div><h2>Verified projects.</h2><p className="lead">Only genuine work is shown here, labelled with its true status.</p></div>
+          <div className="sec-head" data-reveal><div className="label">Selected work</div><h2>Sites I&apos;ve built.</h2><p className="lead">Real projects, each with a live link.</p></div>
           <ProjectGrid items={publishedProjects} />
           <div style={{ marginTop: 48 }}><Link href="/projects" className="btn">All projects <span className="arr">→</span></Link></div>
         </div>

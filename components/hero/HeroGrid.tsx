@@ -23,18 +23,18 @@ export function HeroGrid() {
           const dx = x - mouse.sx, dy = y - mouse.sy, d = Math.hypot(dx, dy), k = Math.max(0, 1 - d / R);
           const ox = (dx / (d || 1)) * k * 10, oy = (dy / (d || 1)) * k * 10;
           const px = x + ox, py = y + oy;
-          ctx.strokeStyle = `rgba(197,206,216,${0.07 + k * 0.1})`;
+          ctx.strokeStyle = `rgba(30,50,90,${0.06 + k * 0.12})`;
           ctx.beginPath(); ctx.moveTo(px - 6, py); ctx.lineTo(px + 6, py); ctx.moveTo(px, py - 6); ctx.lineTo(px, py + 6); ctx.stroke();
-          if (k > 0.02) { ctx.fillStyle = `rgba(53,221,244,${k * 0.9})`; ctx.fillRect(px - 1, py - 1, 2, 2); }
+          if (k > 0.02) { ctx.fillStyle = `rgba(0,113,227,${k * 0.9})`; ctx.fillRect(px - 1, py - 1, 2, 2); }
         }
       }
       // long architectural lines
-      ctx.strokeStyle = "rgba(197,206,216,0.05)";
+      ctx.strokeStyle = "rgba(30,50,90,0.04)";
       for (let x = 0; x <= w; x += cell * 4) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
       for (let y = 0; y <= h; y += cell * 4) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
       for (const p of pts) {
         if (!reduce) { p.y -= p.v * 16; if (p.y < 0) p.y = 1; }
-        ctx.fillStyle = `rgba(197,206,216,${0.25 + 0.2 * Math.sin(t / 1800 + p.x * 9)})`;
+        ctx.fillStyle = `rgba(0,113,227,${0.2 + 0.15 * Math.sin(t / 1800 + p.x * 9)})`;
         ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.r, 0, 6.283); ctx.fill();
       }
     };
