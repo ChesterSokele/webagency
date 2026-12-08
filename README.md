@@ -37,9 +37,9 @@ Supabase table:
 ```sql
 create table enquiries (
   id uuid primary key default gen_random_uuid(), created_at timestamptz default now(),
-  name text, company text, email text, whatsapp text, country text, category text,
-  budget text, "customBudget" text, "launchDate" text, description text,
-  "contactMethod" text, consent_given boolean);
+  name text, company text, email text, whatsapp text, country text, "projectType" text,
+  description text, budget text, "customBudget" text, timeline text, maintenance text,
+  additional text, consent_given boolean);
 alter table enquiries enable row level security; -- no policies: only the service role can write
 ```
 
