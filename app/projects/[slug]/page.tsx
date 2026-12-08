@@ -1,45 +1,44 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
-import { publishedProjects } from "@/data/projects";
+import { caseStudies } from "@/data/projects";
 import { PageHero } from "@/components/ui/PageHero";
-import { BrowserMockup } from "@/components/ui/BrowserMockup";
 import { CtaBand } from "@/components/sections/CtaBand";
 
 type P = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
-export const generateStaticParams = () => publishedProjects.map((p) => ({ slug: p.slug }));
+export const generateStaticParams = () => caseStudies.map((p) => ({ slug: p.slug }));
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { slug } = await params;
-  const p = publishedProjects.find((x) => x.slug === slug);
-  return p ? { title: `${p.name} Case Study`, description: p.summary, alternates: { canonical: `/projects/${p.slug}` } } : {};
+  const p = caseStudies.find((x) => x.slug === slug);
+  return p ? { title: `${p.name}: Website Project`, description: p.summary, alternates: { canonical: `/projects/${p.slug}` } } : {};
 }
 
-const Block = ({ l, children }: { l: string; children: React.ReactNode }) => <div data-reveal style={{ marginBottom: 56 }}><div className="label">{l}</div>{children}</div>;
+const Block = ({ l, children }: { l: string; children: React.ReactNode }) => <div data-reveal style={{ marginBottom: 48 }}><div className="label">{l}</div>{children}</div>;
 
 export default async function Case({ params }: P) {
   const { slug } = await params;
-  const p = publishedProjects.find((x) => x.slug === slug);
+  const p = caseStudies.find((x) => x.slug === slug);
   if (!p) notFound();
   return (
     <>
-      <PageHero label={`${p.category} · ${p.status}`} title={p.name} lead={p.summary} crumbs={[{ name: "Projects", path: "/projects" }, { name: p.name, path: `/projects/${p.slug}` }]} />
+      <PageHero label={p.industry} title={p.name} lead={p.summary} crumbs={[{ name: "Projects", path: "/projects" }, { name: p.name, path: `/projects/${p.slug}` }]} />
       <section className="section"><div className="container">
-        <div style={{ marginBottom: 72 }} data-reveal><BrowserMockup p={p} /><p className="muted mono" style={{ fontSize: 11, marginTop: 10 }}>Illustrative interface mockup, not a screenshot.</p></div>
+        {p.image && <a className="shot" href={p.url} target="_blank" rel="noopener noreferrer" style={{ marginBottom: 72 }} aria-label={`Visit ${p.name}`}><Image src={p.image} alt={`Screenshot of the ${p.name} website homepage`} fill sizes="1220px" priority /></a>}
         <div className="split">
           <div>
-            <Block l="Overview"><p className="lead">{p.type}</p></Block>
-            <Block l="Objective"><p>{p.objective}</p></Block>
-            <Block l="Solution"><p>{p.solution}</p></Block>
-            <Block l="Design approach"><p>{p.design}</p></Block>
+            <Block l="Overview"><p className="lead">{p.summary}</p></Block>
+            <Block l="Industry"><p>{p.industry}</p></Block>
+            <Block l="Live website"><a className="btn primary" href={p.url} target="_blank" rel="noopener noreferrer">Visit website ↗</a></Block>
           </div>
           <div>
-            <Block l="Technologies"><div className="tags">{p.tech.map((t) => <span className="tag" key={t}>{t}</span>)}</div></Block>
-            <Block l="Key features"><ul className="list">{p.features.map((f) => <li key={f}>{f}</li>)}</ul></Block>
-            <Block l="Verified outcomes">{p.outcomes.length ? <ul className="list">{p.outcomes.map((o) => <li key={o}>{o}</li>)}</ul> : <p className="muted">No measured outcomes have been verified for this project, so none are claimed.</p>}</Block>
-            {p.liveUrl && <a className="btn primary" href={p.liveUrl} target="_blank" rel="noopener noreferrer">Visit live project ↗</a>}
+            <Block l="What the website provides"><ul className="list">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul></Block>
+            <Block l="Outcomes"><p className="muted">No measured results have been supplied for this project, so none are claimed.</p></Block>
+            {p.note && <p className="mono muted" style={{ fontSize: 12 }}>{p.note}</p>}
           </div>
         </div>
+        <p className="muted mono" style={{ fontSize: 11 }}>Details reflect what is visible on the live site, inspected 9 Dec 2026.</p>
       </div></section>
       <CtaBand />
     </>

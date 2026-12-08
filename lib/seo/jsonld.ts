@@ -2,7 +2,7 @@ import { site } from "@/data/site";
 
 export const personLd = {
   "@context": "https://schema.org", "@type": "Person", name: site.name, url: site.url,
-  jobTitle: "Independent technology professional",
+  jobTitle: "Independent web developer",
   address: { "@type": "PostalAddress", addressLocality: "Windhoek", addressCountry: "NA" },
 };
 export const serviceBusinessLd = {

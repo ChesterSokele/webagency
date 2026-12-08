@@ -28,12 +28,12 @@ export function Nav() {
           {nav.filter((n) => n.href !== "/contact").map((n) => <Link key={n.href} href={n.href} aria-current={cur(n.href)}>{n.label}</Link>)}
           <Link href="/contact" aria-current={cur("/contact")}>Contact</Link>
         </nav>
-        <Link href="/contact" className="btn primary nav-cta nav-cta-d" data-magnetic>Initiate a project <span className="arr">→</span></Link>
+        <Link href="/contact" className="btn primary nav-cta nav-cta-d" data-magnetic>Start a project <span className="arr">→</span></Link>
         <button className="menu-btn" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>{open ? "CLOSE" : "MENU"}</button>
       </div>
       <nav id="mobile-nav" aria-label="Mobile" className={`mobile-nav${open ? " open" : ""}`}>
         {nav.map((n) => <Link key={n.href} href={n.href} aria-current={cur(n.href)}>{n.label}</Link>)}
-        <Link href="/contact" className="btn primary">Initiate a project →</Link>
+        <Link href="/contact" className="btn primary">Start a project →</Link>
       </nav>
     </header>
   );

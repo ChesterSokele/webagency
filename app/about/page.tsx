@@ -5,15 +5,15 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { personLd } from "@/lib/seo/jsonld";
 
-export const metadata: Metadata = { title: "About David Nepando", description: "David Nepando is an independent technology professional in Windhoek, Namibia, building websites and business systems for Southern African businesses.", alternates: { canonical: "/about" } };
+export const metadata: Metadata = { title: "About David Nepando, Web Developer in Windhoek", description: "David Nepando is an independent technology professional in Windhoek, Namibia, building websites and practical technology solutions for businesses.", alternates: { canonical: "/about" } };
 
-/* PORTRAIT: drop the real photo at public/portrait/david.jpg and set HAS_PORTRAIT = true. */
+/* PORTRAIT: add the real photo at public/portrait/david.jpg, then set HAS_PORTRAIT = true. */
 const HAS_PORTRAIT = false;
 
 export default function About() {
   return (
     <>
-      <PageHero label="About" title="An independent technology brand with serious ambition." crumbs={[{ name: "About", path: "/about" }]} />
+      <PageHero label="About" title="An independent technology brand with ambition." crumbs={[{ name: "About", path: "/about" }]} />
       <section className="section"><div className="container split">
         <div data-reveal>
           <div className="portrait">
@@ -21,20 +21,12 @@ export default function About() {
           </div>
         </div>
         <div data-reveal data-delay="0.1">
-          <p className="lead">David Nepando is an independent technology professional focused on engineering digital experiences and practical technology solutions for businesses.</p>
+          <p className="lead">David Nepando is an independent technology professional focused on building digital experiences and practical technology solutions for businesses.</p>
           <p>His work brings together software development, digital design, systems thinking and business problem-solving.</p>
-          <p>Based in Windhoek, Namibia, he aims to help businesses across Southern Africa build stronger digital foundations.</p>
+          <p>Based in Windhoek, Namibia, he works with businesses across Namibia and Southern Africa. It is a personal brand, so you work directly with David.</p>
           <p className="muted mono" style={{ fontSize: 11 }}>DRAFT COPY: REVIEW BEFORE PUBLISHING</p>
         </div>
       </div></section>
-      <section className="section alt"><div className="container"><div className="grid c3" data-reveal>
-        {[["Technology philosophy", "Technology should make a business more capable, not just more modern-looking."],
-          ["Capabilities", "Websites, e-commerce, web applications, automation, integrations and maintenance."],
-          ["Development interests", "Full-stack web development, backend systems, data and integrations."],
-          ["Regional focus", "Windhoek, Namibia and the wider Southern African region, delivered remotely."],
-          ["Values", "Honesty about scope, clear communication and work built to last."],
-          ["Scale", "A personal brand, not a large agency. You work directly with David."]].map(([t, d]) => <div className="card" key={t} style={{ minHeight: 200 }}><h3>{t}</h3><p>{d}</p></div>)}
-      </div></div></section>
       <CtaBand />
       <JsonLd data={personLd} />
     </>

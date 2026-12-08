@@ -1,19 +1,14 @@
-export type Level = "established" | "developing";
+export type Level = "used" | "learning";
 export type Tech = { name: string; level: Level };
-export type TechGroup = { id: string; label: string; layer: string; blurb: string; items: Tech[] };
+export type TechGroup = { id: string; label: string; blurb: string; items: Tech[] };
 
-// Skill levels are editable placeholders: David should confirm each one before launch.
+// DRAFT classification: David to confirm each item before launch.
 export const techGroups: TechGroup[] = [
-  { id: "frontend", label: "Frontend", layer: "Client interface", blurb: "What visitors see and touch.", items: [
-    { name: "HTML", level: "established" }, { name: "CSS", level: "established" }, { name: "React", level: "established" },
-    { name: "Next.js", level: "established" }, { name: "TypeScript", level: "developing" }, { name: "Tailwind CSS", level: "established" } ] },
-  { id: "backend", label: "Backend", layer: "Business logic", blurb: "Rules, processing and server-side behaviour.", items: [
-    { name: "Node.js", level: "established" }, { name: "Java", level: "established" }, { name: "Spring Boot", level: "developing" }, { name: "Python", level: "developing" } ] },
-  { id: "data", label: "Databases", layer: "Data layer", blurb: "Where business information lives.", items: [
-    { name: "PostgreSQL", level: "established" }, { name: "Supabase", level: "established" }, { name: "Firebase", level: "established" }, { name: "Firestore", level: "established" } ] },
-  { id: "integrations", label: "Integrations", layer: "External services", blurb: "How systems exchange data.", items: [
-    { name: "REST APIs", level: "established" }, { name: "Webhooks", level: "established" }, { name: "Authentication", level: "established" }, { name: "Third-party services", level: "established" } ] },
-  { id: "tools", label: "Development tools", layer: "Tooling", blurb: "How work is built and shipped.", items: [
-    { name: "Git", level: "established" }, { name: "GitHub", level: "established" }, { name: "VS Code", level: "established" },
-    { name: "IntelliJ IDEA", level: "established" }, { name: "Postman", level: "established" } ] },
+  { id: "frontend", label: "Frontend", blurb: "What visitors see and use.", items: [{ name: "HTML", level: "used" }, { name: "CSS", level: "used" }, { name: "JavaScript", level: "used" }, { name: "React", level: "used" }, { name: "Next.js", level: "used" }, { name: "Tailwind CSS", level: "used" }, { name: "TypeScript", level: "learning" }] },
+  { id: "backend", label: "Backend", blurb: "Business logic and server-side behaviour.", items: [{ name: "Node.js", level: "used" }, { name: "Java", level: "learning" }, { name: "Spring Boot", level: "learning" }, { name: "Python", level: "learning" }] },
+  { id: "databases", label: "Databases", blurb: "Where business information lives.", items: [{ name: "Firebase", level: "used" }, { name: "Firestore", level: "used" }, { name: "Supabase", level: "used" }, { name: "PostgreSQL", level: "learning" }] },
+  { id: "apis", label: "APIs & integrations", blurb: "How systems exchange data.", items: [{ name: "REST APIs", level: "used" }, { name: "Postman", level: "used" }] },
+  { id: "automation", label: "Automation", blurb: "Workflows that remove manual steps.", items: [{ name: "Webhooks", level: "used" }, { name: "n8n (prepared)", level: "learning" }] },
+  { id: "hosting", label: "Hosting & deployment", blurb: "Getting work live and keeping it live.", items: [{ name: "Git", level: "used" }, { name: "GitHub", level: "used" }, { name: "Google Cloud", level: "learning" }] },
+  { id: "analytics", label: "Analytics & optimisation", blurb: "Measuring and improving performance.", items: [{ name: "Google Analytics 4", level: "used" }, { name: "Search Console", level: "used" }] },
 ];

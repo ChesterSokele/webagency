@@ -7,12 +7,12 @@ export const site = {
   calendly: process.env.NEXT_PUBLIC_CALENDLY_URL ?? "",
   location: "Windhoek, Namibia",
   description:
-    "Independent technology brand in Windhoek, Namibia. Website development, e-commerce, web applications, business automation and systems integration for businesses across Namibia and Southern Africa.",
+    "David Nepando is an independent web developer in Windhoek, Namibia building business websites, e-commerce, web applications and automation for Namibian and Southern African businesses.",
 };
 
 export const nav = [
   { href: "/", label: "Home" },
-  { href: "/services", label: "Capabilities" },
+  { href: "/services", label: "Services" },
   { href: "/projects", label: "Work" },
   { href: "/technology", label: "Technology" },
   { href: "/process", label: "Process" },

@@ -8,12 +8,12 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 export async function sendEmail(e: Enquiry): Promise<Result> {
   const key = process.env.RESEND_API_KEY, to = process.env.ENQUIRY_TO_EMAIL, from = process.env.RESEND_FROM_EMAIL;
   if (!key || !to || !from) return { channel: "email", status: "skipped", detail: "Resend not configured" };
-  const rows: [string, string][] = [["Name", e.name], ["Company", e.company], ["Email", e.email], ["WhatsApp", e.whatsapp], ["Country", e.country], ["Category", e.category], ["Budget", e.customBudget || e.budget], ["Launch", e.launchDate], ["Contact via", e.contactMethod]];
-  const html = `<h2>New project enquiry</h2><table>${rows.map(([k, v]) => `<tr><td><b>${k}</b></td><td>${esc(v || "-")}</td></tr>`).join("")}</table><p>${esc(e.description).replace(/\n/g, "<br>")}</p>`;
+  const rows: [string, string][] = [["Name", e.name], ["Company", e.company], ["Email", e.email], ["WhatsApp", e.whatsapp], ["Country", e.country], ["Project type", e.projectType], ["Budget", e.customBudget || e.budget], ["Timeline", e.timeline], ["Maintenance", e.maintenance]];
+  const html = `<h2>New project enquiry</h2><table>${rows.map(([k, v]) => `<tr><td><b>${k}</b></td><td>${esc(v || "-")}</td></tr>`).join("")}</table><p>${esc(e.description).replace(/\n/g, "<br>")}</p><p><b>Additional:</b> ${esc(e.additional || "-").replace(/\n/g, "<br>")}</p>`;
   try {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to: [to], reply_to: e.email, subject: `New enquiry: ${e.category} — ${e.name}`, html }),
+      body: JSON.stringify({ from, to: [to], reply_to: e.email, subject: `New enquiry: ${e.projectType} — ${e.name}`, html }),
     });
     if (!r.ok) return { channel: "email", status: "failed", detail: `Resend ${r.status}` };
     return { channel: "email", status: "sent" };

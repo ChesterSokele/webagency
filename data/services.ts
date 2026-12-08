@@ -1,63 +1,11 @@
-export type Service = {
-  slug: string;
-  title: string;
-  short: string;
-  summary: string;
-  includes: string[];
-  note?: string;
-  category: string; // maps to enquiry project category
-};
+export type Service = { slug: string; title: string; short: string; problem: string; deliverables: string[]; note?: string; category: string };
 
 export const services: Service[] = [
-  {
-    slug: "corporate-website-development",
-    title: "Corporate Website Engineering",
-    short: "Professional, responsive, search-friendly websites.",
-    summary:
-      "Business websites built to be fast, clear and easy to maintain, with a structure that search engines and customers can both understand.",
-    includes: ["Corporate and business websites", "Landing pages", "Professional portfolios", "Website redesigns", "Content management", "Domain and hosting assistance"],
-    category: "Corporate website",
-  },
-  {
-    slug: "e-commerce-development",
-    title: "E-commerce Development",
-    short: "Online stores shaped around how you actually sell.",
-    summary: "Product catalogues, carts and checkout experiences designed around your products, stock and order workflow.",
-    includes: ["Product catalogues", "Shopping carts", "Checkout experiences", "Inventory integrations", "Payment integrations where supported", "Order management", "Customer experiences"],
-    note: "Payment gateway availability depends on provider support for your country and bank arrangements. This is verified with you before a gateway is chosen. Quotations and bank/EFT payment instructions can be used where online payments are not available.",
-    category: "E-commerce website",
-  },
-  {
-    slug: "custom-web-applications",
-    title: "Custom Web Applications",
-    short: "Database-driven tools built for your operation.",
-    summary: "Software shaped around your internal processes and customers rather than forcing the business into a generic tool.",
-    includes: ["Business dashboards", "Booking systems", "Management systems", "Customer portals", "Internal business applications", "Database-driven applications"],
-    category: "Web application",
-  },
-  {
-    slug: "business-automation",
-    title: "Business Automation",
-    short: "Remove repeated manual work between your tools.",
-    summary: "Connect forms, inboxes, spreadsheets and CRMs so routine tasks happen consistently without manual copying.",
-    includes: ["Workflow automation", "Form-to-CRM workflows", "Automated notifications", "Data synchronization", "API integrations", "Operational automation"],
-    category: "Business automation",
-  },
-  {
-    slug: "api-systems-integration",
-    title: "API & Systems Integration",
-    short: "Make existing software talk to each other.",
-    summary:
-      "Most businesses already run several platforms. Integration lets them exchange data through APIs and webhooks so information is entered once and used everywhere it is needed.",
-    includes: ["REST API integrations", "Webhooks", "Authentication flows", "Third-party service connections", "Data mapping between systems"],
-    category: "API integration",
-  },
-  {
-    slug: "website-maintenance-optimization",
-    title: "Website Maintenance & Optimization",
-    short: "Keep your site secure, fast and current.",
-    summary: "Ongoing care so a website stays reliable after launch.",
-    includes: ["Security updates", "Performance monitoring", "Backups", "SEO improvements", "Content updates", "Technical maintenance"],
-    category: "Maintenance",
-  },
+  { slug: "business-website-development", title: "Business Website Development", short: "A clear, professional site that makes your business easy to find and contact.", problem: "Customers search online first. Without a proper website you lose enquiries to competitors who are easier to find.", deliverables: ["Responsive multi-section website", "Contact and enquiry forms", "Search-friendly structure", "Domain and hosting assistance"], category: "Website development" },
+  { slug: "corporate-professional-websites", title: "Corporate & Professional Websites", short: "Credible sites for companies, firms and professionals.", problem: "Established businesses need a site that signals trust and explains what they do to partners, clients and investors.", deliverables: ["Company profile and services pages", "Team or leadership pages where supplied", "Enquiry and quote forms", "Content management where required"], category: "Website development" },
+  { slug: "e-commerce-website-development", title: "E-commerce Website Development", short: "Online stores built around your products and order process.", problem: "Selling online needs a catalogue, a cart and a checkout that customers trust and you can manage.", deliverables: ["Product catalogue and cart", "Checkout experience", "Order management", "Payment integration where supported"], note: "Payment gateway availability depends on provider support for your country and bank arrangements. This is verified with you first. Quotations and bank/EFT payment instructions can be used where online payments are not available.", category: "E-commerce" },
+  { slug: "custom-web-applications", title: "Custom Web Applications", short: "Database-driven tools shaped around your operation.", problem: "Spreadsheets and messages do not scale. A custom app gives your team and customers one reliable place to work.", deliverables: ["Booking and management systems", "Dashboards and customer portals", "Database design", "User accounts and permissions"], category: "Web application" },
+  { slug: "business-process-automation", title: "Business Process Automation", short: "Remove repeated manual work between your tools.", problem: "Copying enquiries, sending the same emails and updating records by hand wastes time and causes mistakes.", deliverables: ["Form-to-email and form-to-CRM workflows", "Automated notifications", "Data synchronisation", "Workflow documentation"], category: "Automation" },
+  { slug: "api-system-integrations", title: "API & System Integrations", short: "Make the software you already use work together.", problem: "When systems do not talk to each other, the same data is entered several times and goes out of date.", deliverables: ["REST API connections", "Webhooks", "Authentication flows", "Data mapping between systems"], category: "Integrations" },
+  { slug: "website-maintenance-optimization", title: "Website Maintenance & Optimization", short: "Keep your website secure, fast and current after launch.", problem: "Websites age. Without attention they slow down, break or become insecure.", deliverables: ["Updates and content changes", "Security checks and backups", "Performance monitoring", "Technical troubleshooting"], note: "Maintenance is a separate service from the initial build, agreed in writing. Domain renewals, hosting subscriptions and paid software are third-party costs.", category: "Maintenance" },
 ];
