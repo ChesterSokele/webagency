@@ -33,7 +33,7 @@ export default async function ServicePage({ params }: P) {
         </div>
       </div></section>
       <CtaBand />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: s.title, description: s.short, provider: { "@type": "ProfessionalService", name: "LocalWebAgency" }, areaServed: ["Namibia", "Southern Africa"] }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: s.title, description: s.short, provider: { "@type": "ProfessionalService", name: "Local Web Agency" }, areaServed: ["Namibia", "Southern Africa"] }} />
     </>
   );
 }

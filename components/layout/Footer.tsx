@@ -8,14 +8,14 @@ export function Footer() {
       <div className="container">
         <div className="foot-grid">
           <div>
-            <div className="brand" style={{ marginBottom: 16 }}><i aria-hidden /> LOCALWEBAGENCY</div>
+            <div className="brand" style={{ marginBottom: 16 }}><i aria-hidden /> LOCAL WEB AGENCY</div>
             <p style={{ maxWidth: 420 }}>{site.tagline} Based in {site.location}.</p>
             {site.email && <p><a className="accent" href={`mailto:${site.email}`}>{site.email}</a></p>}
           </div>
           <div><h4>Navigate</h4><ul>{nav.map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}</ul></div>
           <div><h4>Services</h4><ul>{services.map((s) => <li key={s.slug}><Link href={`/services/${s.slug}`}>{s.title}</Link></li>)}</ul></div>
         </div>
-        <div className="legal"><span>© {new Date().getFullYear()} LOCALWEBAGENCY</span><span>WINDHOEK, NAMIBIA</span></div>
+        <div className="legal"><span>© {new Date().getFullYear()} LWA</span><span>WINDHOEK, NAMIBIA</span></div>
       </div>
     </footer>
   );

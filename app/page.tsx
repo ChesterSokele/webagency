@@ -12,7 +12,7 @@ import { ScrollLine } from "@/components/animations/ScrollLine";
 import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
-  title: { absolute: "Web Design & Development in Windhoek, Namibia | LocalWebAgency" },
+  title: { absolute: "Web Design & Development in Windhoek, Namibia | Local Web Agency" },
   description: "Business websites, e-commerce and web apps for companies in Namibia and Southern Africa. See a demo before you commit.",
   alternates: { canonical: "/" },
 };
@@ -87,7 +87,7 @@ export default function Home() {
 
       <section className="section alt" id="about">
         <div className="container split">
-          <div data-reveal><div className="label">About</div><h2>LocalWebAgency</h2></div>
+          <div data-reveal><div className="label">About</div><h2>Local Web Agency</h2></div>
           <div data-reveal data-delay="0.1">
             <p className="lead">An independent web studio in Windhoek, building practical websites for businesses.</p>
             <Link href="/about" className="btn">Read more <span className="arr">→</span></Link>

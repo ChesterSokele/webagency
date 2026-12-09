@@ -1,4 +1,4 @@
-# LocalWebAgency — website
+# Local Web Agency (LWA) — website
 
 Next.js 16 (App Router) · React 19 · TypeScript · GSAP + ScrollTrigger · zod. Black and animated-green design (canvas line field, scroll-drawn SVG paths).
 

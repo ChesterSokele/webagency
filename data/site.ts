@@ -1,5 +1,6 @@
 export const site = {
-  name: "LocalWebAgency",
+  name: "Local Web Agency",
+  short: "LWA",
   tagline: "Engineering Beyond Convention.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com",
   email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL ?? "",
