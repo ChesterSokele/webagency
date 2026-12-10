@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { HeroVisual } from "@/components/hero/HeroVisual";
+import { HeroStage } from "@/components/hero/HeroStage";
 import { Capabilities } from "@/components/sections/Capabilities";
 import { ProjectGrid } from "@/components/portfolio/ProjectGrid";
 import { EcosystemDiagram } from "@/components/ecosystem/EcosystemDiagram";
@@ -22,7 +23,8 @@ export default function Home() {
     <>
       <section className="hero" id="top">
         <HeroVisual />
-        <div className="container hero-in">
+        <div className="container hero-grid">
+        <div className="hero-in">
           <div className="status"><i className="dot" /> WINDHOEK, NAMIBIA</div>
           <h1>Engineering the Digital Future of <em>Business.</em></h1>
           <p className="lead">Websites and digital tools for businesses ready to grow.</p>
@@ -30,6 +32,8 @@ export default function Home() {
             <Link href="/contact" className="btn primary" data-magnetic>Start a Project <span className="arr">→</span></Link>
             <Link href="/projects" className="btn">Explore My Work</Link>
           </div>
+        </div>
+        <HeroStage />
         </div>
         <div className="hero-meta"><span>ENGINEERING BEYOND CONVENTION.</span><span>WINDHOEK, NAMIBIA</span></div>
       </section>

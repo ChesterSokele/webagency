@@ -48,6 +48,22 @@ export function Motion() {
       const move = (e: MouseEvent) => { if (c) { c.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; c.classList.add("on"); } };
       addEventListener("mousemove", move);
       cleanups.push(() => removeEventListener("mousemove", move));
+      // 3D tilt for cards: delegated, so it also covers filtered or newly rendered ones
+      const TILT = ".card, .opt, .shot, .steps a";
+      let tilted: HTMLElement | null = null;
+      const reset = () => { if (tilted) { tilted.style.transform = ""; tilted = null; } };
+      const tilt = (e: PointerEvent) => {
+        const el = (e.target as Element).closest<HTMLElement>(TILT);
+        if (el !== tilted) reset();
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        const max = r.width > 700 ? 4 : 9;
+        el.style.transform = `perspective(900px) rotateX(${-y * max}deg) rotateY(${x * max}deg) translateZ(8px)`;
+        tilted = el;
+      };
+      addEventListener("pointermove", tilt);
+      cleanups.push(() => { removeEventListener("pointermove", tilt); reset(); });
       document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((el) => {
         const mv = (e: MouseEvent) => { const r = el.getBoundingClientRect(); gsap.to(el, { x: (e.clientX - r.left - r.width / 2) * 0.22, y: (e.clientY - r.top - r.height / 2) * 0.3, duration: 0.4 }); cursor.current?.classList.add("big"); };
         const lv = () => { gsap.to(el, { x: 0, y: 0, duration: 0.6, ease: "elastic.out(1,0.5)" }); cursor.current?.classList.remove("big"); };
