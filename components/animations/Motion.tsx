@@ -15,6 +15,18 @@ export function Motion() {
   const cursor = useRef<HTMLDivElement>(null);
   const [top, setTop] = useState(false);
 
+  // new pages open at the top; back/forward and #anchor links keep their position
+  const popped = useRef(false);
+  useEffect(() => {
+    const pop = () => { popped.current = true; };
+    addEventListener("popstate", pop);
+    return () => removeEventListener("popstate", pop);
+  }, []);
+  useEffect(() => {
+    if (!popped.current && !location.hash) scrollTo({ top: 0, behavior: "instant" });
+    popped.current = false;
+  }, [path]);
+
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;

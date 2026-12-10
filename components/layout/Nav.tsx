@@ -1,40 +1,33 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { nav } from "@/data/site";
 
 export function Nav() {
   const path = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const tabs = useRef<HTMLElement>(null);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
     on(); window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  useEffect(() => { const t = setTimeout(() => setOpen(false), 0); return () => clearTimeout(t); }, [path]);
+  // keep the active tab visible on narrow screens (scrolls the tab strip only, never the page)
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", esc); return () => window.removeEventListener("keydown", esc);
-  }, [open]);
+    const strip = tabs.current, active = strip?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (strip && active) strip.scrollLeft = active.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2;
+  }, [path]);
   const cur = (href: string) => (href === "/" ? path === "/" : path.startsWith(href)) ? "page" : undefined;
   return (
-    <header className={`nav${scrolled ? " scrolled" : ""}${open ? " open" : ""}`}>
+    <header className={`nav${scrolled ? " scrolled" : ""}`}>
       <div className="container nav-in">
         <Link href="/" className="brand" aria-label="Local Web Agency home"><i aria-hidden /> LOCAL WEB AGENCY</Link>
-        <nav aria-label="Primary" className="nav-links">
-          {nav.filter((n) => n.href !== "/contact").map((n) => <Link key={n.href} href={n.href} aria-current={cur(n.href)}>{n.label}</Link>)}
-          <Link href="/contact" aria-current={cur("/contact")}>Contact</Link>
+        <nav aria-label="Primary" className="tabs" ref={tabs}>
+          {nav.map((n) => <Link key={n.href} href={n.href} aria-current={cur(n.href)}>{n.label}</Link>)}
         </nav>
-        <Link href="/contact" className="btn primary nav-cta nav-cta-d" data-magnetic>Start a project <span className="arr">→</span></Link>
-        <button className="menu-btn" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>{open ? "CLOSE" : "MENU"}</button>
+        <Link href="/contact" className="btn primary nav-cta" data-magnetic>Start a project <span className="arr">→</span></Link>
       </div>
-      <nav id="mobile-nav" aria-label="Mobile" className={`mobile-nav${open ? " open" : ""}`}>
-        {nav.map((n) => <Link key={n.href} href={n.href} aria-current={cur(n.href)}>{n.label}</Link>)}
-        <Link href="/contact" className="btn primary">Start a project →</Link>
-      </nav>
     </header>
   );
 }
