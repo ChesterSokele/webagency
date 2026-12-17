@@ -38,7 +38,7 @@ export default async function Case({ params }: P) {
             {p.note && <p className="mono muted" style={{ fontSize: 12 }}>{p.note}</p>}
           </div>
         </div>
-        <p className="muted mono" style={{ fontSize: 11 }}>Details reflect what is visible on the live site, inspected 9 Dec 2026.</p>
+        <p className="muted mono" style={{ fontSize: 11 }}>Details reflect what is visible on the live site, at the time of inspection.</p>
       </div></section>
       <CtaBand />
     </>

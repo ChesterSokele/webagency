@@ -13,7 +13,7 @@ npm run typecheck && npm run lint && npm run build && npm start
 `/`, `/services`, `/services/[slug]` (7), `/projects`, `/projects/[slug]` (7 case studies), `/technology`, `/process`, `/about`, `/contact`, `POST /api/enquiries`, `/sitemap.xml`, `/robots.txt`.
 
 ## Where to edit content
-- `data/projects.ts` – the 9 supplied portfolio sites. Screenshots in `public/work/` were captured from the live sites on 9 Dec 2026. **Elite Namibian Horse Safaris** (unreachable) and **Ronpan Tours** (HTTP 401 login wall) have no screenshot or description and are marked NEEDS CONFIRMATION. Descriptions only state what is visible on each site; no outcomes are claimed.
+- `data/projects.ts` – the 9 supplied portfolio sites. Screenshots in `public/work/` were captured from the live sites on 9 Dec 2026. **Elite Horse Safari Namibia** was captured on 17 Dec 2026. **Ronpan Tours** (disconnected) has no screenshot or description. Descriptions only state what is visible on each site; no outcomes are claimed.
 - `data/technologies.ts` – `used` / `learning` is a **draft: confirm each item**.
 - `data/services.ts`, `data/faqs.ts`, `components/sections/Process.tsx` (six-step 50/50 process), `components/sections/Maintenance.tsx` (three options, no prices).
 - `app/about/page.tsx` – draft bio; set `HAS_PORTRAIT = true` after adding `public/portrait/david.jpg`.

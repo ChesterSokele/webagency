@@ -53,9 +53,9 @@ export const projects: Project[] = [
     note: "Hosted on GitHub Pages.",
   },
   {
-    slug: "elite-namibian-horse-safaris", name: "Elite Namibian Horse Safaris", industry: "Tourism · horse safaris", url: "https://elitenamibianhorsesafaris.com/", size: "md", verified: false,
-    summary: "Portfolio entry supplied by the owner. The site did not respond when inspected, so no description is published yet.",
-    highlights: [], note: "NEEDS CONFIRMATION: site unreachable on 9 Dec 2026.",
+    slug: "elite-namibian-horse-safaris", name: "Elite Horse Safari Namibia", industry: "Tourism · horse safaris", url: "https://elitenamibianhorsesafaris.com/", image: "/work/elite.jpg", size: "md", verified: true,
+    summary: "Horseback safaris in Namibia, riding through the Namib Desert, Skeleton Coast and Etosha, with camping and guides.",
+    highlights: ["Safari packages section", "Testimonials and FAQ pages", "Book Now and WhatsApp contact"],
   },
   {
     slug: "ronpan-tours", name: "Ronpan Tours", industry: "Tourism", url: "https://ronpantours.com/", size: "md", verified: false,
