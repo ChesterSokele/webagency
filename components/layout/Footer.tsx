@@ -1,3 +1,4 @@
+import { SecretDoor } from "./SecretDoor";
 import Link from "next/link";
 import { site, nav } from "@/data/site";
 import { services } from "@/data/services";
@@ -15,7 +16,7 @@ export function Footer() {
           <div><h4>Navigate</h4><ul>{nav.map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}</ul></div>
           <div><h4>Services</h4><ul>{services.map((s) => <li key={s.slug}><Link href={`/services/${s.slug}`}>{s.title}</Link></li>)}</ul></div>
         </div>
-        <div className="legal"><span>© {new Date().getFullYear()} LWA</span><span>WINDHOEK, NAMIBIA</span></div>
+        <div className="legal"><SecretDoor>© {new Date().getFullYear()} LWA</SecretDoor><span>WINDHOEK, NAMIBIA</span></div>
       </div>
     </footer>
   );
